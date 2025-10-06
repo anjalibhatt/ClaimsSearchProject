@@ -1,0 +1,68 @@
+package com.claim_search.service;
+
+import com.claim_search.model.Claim;
+import com.claim_search.repository.ClaimRepository;
+import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
+
+@Service
+public class ClaimService {
+    private final ClaimRepository claimRepository;
+
+    public ClaimService(ClaimRepository claimRepository) {
+        this.claimRepository = claimRepository;
+    }
+
+    public List<Claim> getAllClaims() {
+        List<Claim> claims = claimRepository.findAll();
+        
+        if (claims.isEmpty()) {
+            // ✅ CREATE SAMPLE DATA WITH ALL FIELDS
+            Claim claim1 = new Claim(100001L, "CLM100001", 1, "NYC", "NY");
+            claim1.setClaimStatus("Open");
+            claim1.setPolicyNumber("POL100001");
+            claim1.setClaimantName("John Smith");
+            claim1.setClaimantFirstName("John");
+            claim1.setClaimantLastName("Smith");
+            claim1.setInsured("ABC Corporation");
+            claim1.setBrokerName("Broker One");
+            claim1.setSupervisor("Supervisor A");
+            claim1.setSsn("123-45-6789");
+            
+            Claim claim2 = new Claim(100007L, "CLM100007", 1, "LAX", "CA");
+            claim2.setClaimStatus("In Progress");
+            claim2.setPolicyNumber("POL100007");
+            claim2.setClaimantName("Jane Doe");
+            claim2.setClaimantFirstName("Jane");
+            claim2.setClaimantLastName("Doe");
+            claim2.setInsured("XYZ Industries");
+            claim2.setBrokerName("Broker Two");
+            claim2.setSupervisor("Supervisor B");
+            claim2.setSsn("987-65-4321");
+            
+            Claim claim3 = new Claim(100008L, "CLM100008", 2, "CHI", "IL");
+            claim3.setClaimStatus("Closed");
+            claim3.setPolicyNumber("POL100008");
+            claim3.setClaimantName("Bob Johnson");
+            claim3.setClaimantFirstName("Bob");
+            claim3.setClaimantLastName("Johnson");
+            claim3.setInsured("DEF Company");
+            claim3.setBrokerName("Broker Three");
+            claim3.setSupervisor("Supervisor C");
+            claim3.setSsn("456-78-9012");
+            claim3.setClosedDate(LocalDateTime.now());
+            
+            claims = Arrays.asList(claim1, claim2, claim3);
+            claimRepository.saveAll(claims);
+            System.out.println("✅ Sample claims data with all fields added to database");
+        }
+        
+        return claims;
+    }
+
+    public Claim saveClaim(Claim claim) {
+        return claimRepository.save(claim);
+    }
+}

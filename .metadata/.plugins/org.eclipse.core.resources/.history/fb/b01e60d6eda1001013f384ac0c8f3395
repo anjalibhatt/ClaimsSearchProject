@@ -1,0 +1,36 @@
+package com.claim_search.service;
+
+import com.claim_search.model.Claim;
+import com.claim_search.repository.ClaimRepository;
+import org.springframework.stereotype.Service;
+import java.util.Arrays;
+import java.util.List;
+
+@Service
+public class ClaimService {
+    private final ClaimRepository claimRepository;
+
+    public ClaimService(ClaimRepository claimRepository) {
+        this.claimRepository = claimRepository;
+    }
+
+    public List<Claim> getAllClaims() {
+        List<Claim> claims = claimRepository.findAll();
+        
+        // ✅ ADD SAMPLE DATA IF DATABASE IS EMPTY
+        if (claims.isEmpty()) {
+            claims = Arrays.asList(
+                new Claim(100001L, "CLM100001", 1, "EXM001", "NYC", "NY", null, null),
+                new Claim(100007L, "CLM100007", 1, "EXM002", "LAX", "CA", null, null),
+                new Claim(100008L, "CLM100008", 2, "EXM003", "CHI", "IL", null, null)
+            );
+            claimRepository.saveAll(claims);
+        }
+        
+        return claims;
+    }
+
+    public Claim saveClaim(Claim claim) {
+        return claimRepository.save(claim);
+    }
+}

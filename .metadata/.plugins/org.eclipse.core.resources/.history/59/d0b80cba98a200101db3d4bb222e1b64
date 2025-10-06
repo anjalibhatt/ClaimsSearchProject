@@ -1,0 +1,276 @@
+package com.claim_search.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.ALWAYS)
+@Entity
+@Table(name = "claim", schema = "public")
+public class Claim {
+    @Id
+    @Column(name = "claim_id")
+    private Long claimId;
+    
+    @Column(name = "claim_status_code")
+    private Integer claimStatusCode;
+    
+    @Column(name = "claim_number")
+    private String claimNumber;
+    
+    @Column(name = "examiner_code")
+    private String examinerCode;
+    
+    @Column(name = "adjusting_office_code")
+    private String adjustingOfficeCode;
+    
+    @Column(name = "state_code")
+    private String stateCode;
+    
+    @Column(name = "incident_date")
+    private LocalDateTime incidentDate;
+    
+    @Column(name = "add_date")
+    private LocalDateTime addDate;
+    
+    // ✅ ADDED ALL THE MISSING FIELDS
+    @Column(name = "claim_status")
+    private String claimStatus;
+    
+    @Column(name = "policy_number")
+    private String policyNumber;
+    
+    @Column(name = "claimant_name")
+    private String claimantName;
+    
+    @Column(name = "claimant_first_name")
+    private String claimantFirstName;
+    
+    @Column(name = "claimant_last_name")
+    private String claimantLastName;
+    
+    @Column(name = "claimant_id")
+    private Long claimantId;
+    
+    @Column(name = "claimant_suffix")
+    private String claimantSuffix;
+    
+    @Column(name = "status")
+    private String status;
+    
+    @Column(name = "status_flag")
+    private String statusFlag;
+    
+    @Column(name = "insured")
+    private String insured;
+    
+    @Column(name = "examiner")
+    private String examiner;
+    
+    @Column(name = "examiner_id")
+    private String examinerId;
+    
+    @Column(name = "ssn")
+    private String ssn;
+    
+    @Column(name = "loss_state")
+    private String lossState;
+    
+    @Column(name = "loss_state_code")
+    private String lossStateCode;
+    
+    @Column(name = "program_id")
+    private String programId;
+    
+    @Column(name = "program_desc")
+    private String programDesc;
+    
+    @Column(name = "insurance_type")
+    private Integer insuranceType;
+    
+    @Column(name = "insurance_type_desc")
+    private String insuranceTypeDesc;
+    
+    @Column(name = "adjusting_office_desc")
+    private String adjustingOfficeDesc;
+    
+    @Column(name = "org1")
+    private String org1;
+    
+    @Column(name = "org2")
+    private String org2;
+    
+    
+    
+    @Column(name = "closed_date")
+    private LocalDateTime closedDate;
+    
+    @Column(name = "broker_name")
+    private String brokerName;
+    
+    @Column(name = "supervisor")
+    private String supervisor;
+    
+    @Column(name = "employee_number")
+    private String employeeNumber;
+    
+    @Column(name = "jurisdiction")
+    private String jurisdiction;
+    
+    @Column(name = "jurisdiction_claim_number")
+    private String jurisdictionClaimNumber;
+    
+    @Column(name = "body_part")
+    private String bodyPart;
+
+    // ✅ CONSTRUCTORS
+    public Claim() {
+    }
+    
+    // Constructor for sample data
+    public Claim(Long claimId, String claimNumber, Integer claimStatusCode, 
+                 String adjustingOfficeCode, String stateCode) {
+        this.claimId = claimId;
+        this.claimNumber = claimNumber;
+        this.claimStatusCode = claimStatusCode;
+        this.adjustingOfficeCode = adjustingOfficeCode;
+        this.stateCode = stateCode;
+        this.examinerCode = "EXM" + String.format("%03d", claimId % 1000);
+        this.incidentDate = LocalDateTime.now().minusDays(30);
+        this.addDate = LocalDateTime.now();
+        this.claimStatus = "Open";
+        this.status = "Active";
+    }
+    
+    // Full constructor
+    public Claim(Long claimId, String claimNumber, Integer claimStatusCode, 
+                 String examinerCode, String adjustingOfficeCode, String stateCode, 
+                 LocalDateTime incidentDate, LocalDateTime addDate) {
+        this.claimId = claimId;
+        this.claimNumber = claimNumber;
+        this.claimStatusCode = claimStatusCode;
+        this.examinerCode = examinerCode;
+        this.adjustingOfficeCode = adjustingOfficeCode;
+        this.stateCode = stateCode;
+        this.incidentDate = incidentDate;
+        this.addDate = addDate;
+    }
+
+    // ✅ GETTERS AND SETTERS FOR ALL FIELDS
+    public Long getClaimId() { return claimId; }
+    public void setClaimId(Long claimId) { this.claimId = claimId; }
+    
+    public Integer getClaimStatusCode() { return claimStatusCode; }
+    public void setClaimStatusCode(Integer claimStatusCode) { this.claimStatusCode = claimStatusCode; }
+    
+    public String getClaimNumber() { return claimNumber; }
+    public void setClaimNumber(String claimNumber) { this.claimNumber = claimNumber; }
+    
+    public String getExaminerCode() { return examinerCode; }
+    public void setExaminerCode(String examinerCode) { this.examinerCode = examinerCode; }
+    
+    public String getAdjustingOfficeCode() { return adjustingOfficeCode; }
+    public void setAdjustingOfficeCode(String adjustingOfficeCode) { this.adjustingOfficeCode = adjustingOfficeCode; }
+    
+    public String getStateCode() { return stateCode; }
+    public void setStateCode(String stateCode) { this.stateCode = stateCode; }
+    
+    public LocalDateTime getIncidentDate() { return incidentDate; }
+    public void setIncidentDate(LocalDateTime incidentDate) { this.incidentDate = incidentDate; }
+    
+    public LocalDateTime getAddDate() { return addDate; }
+    public void setAddDate(LocalDateTime addDate) { this.addDate = addDate; }
+    
+    public String getClaimStatus() { return claimStatus; }
+    public void setClaimStatus(String claimStatus) { this.claimStatus = claimStatus; }
+    
+    public String getPolicyNumber() { return policyNumber; }
+    public void setPolicyNumber(String policyNumber) { this.policyNumber = policyNumber; }
+    
+    public String getClaimantName() { return claimantName; }
+    public void setClaimantName(String claimantName) { this.claimantName = claimantName; }
+    
+    public String getClaimantFirstName() { return claimantFirstName; }
+    public void setClaimantFirstName(String claimantFirstName) { this.claimantFirstName = claimantFirstName; }
+    
+    public String getClaimantLastName() { return claimantLastName; }
+    public void setClaimantLastName(String claimantLastName) { this.claimantLastName = claimantLastName; }
+    
+    public Long getClaimantId() { return claimantId; }
+    public void setClaimantId(Long claimantId) { this.claimantId = claimantId; }
+    
+    public String getClaimantSuffix() { return claimantSuffix; }
+    public void setClaimantSuffix(String claimantSuffix) { this.claimantSuffix = claimantSuffix; }
+    
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    
+    public String getStatusFlag() { return statusFlag; }
+    public void setStatusFlag(String statusFlag) { this.statusFlag = statusFlag; }
+    
+    public String getInsured() { return insured; }
+    public void setInsured(String insured) { this.insured = insured; }
+    
+    public String getExaminer() { return examiner; }
+    public void setExaminer(String examiner) { this.examiner = examiner; }
+    
+    public String getExaminerId() { return examinerId; }
+    public void setExaminerId(String examinerId) { this.examinerId = examinerId; }
+    
+    public String getSsn() { return ssn; }
+    public void setSsn(String ssn) { this.ssn = ssn; }
+    
+    public String getLossState() { return lossState; }
+    public void setLossState(String lossState) { this.lossState = lossState; }
+    
+    public String getLossStateCode() { return lossStateCode; }
+    public void setLossStateCode(String lossStateCode) { this.lossStateCode = lossStateCode; }
+    
+    public String getProgramId() { return programId; }
+    public void setProgramId(String programId) { this.programId = programId; }
+    
+    public String getProgramDesc() { return programDesc; }
+    public void setProgramDesc(String programDesc) { this.programDesc = programDesc; }
+    
+    public Integer getInsuranceType() { return insuranceType; }
+    public void setInsuranceType(Integer insuranceType) { this.insuranceType = insuranceType; }
+    
+    public String getInsuranceTypeDesc() { return insuranceTypeDesc; }
+    public void setInsuranceTypeDesc(String insuranceTypeDesc) { this.insuranceTypeDesc = insuranceTypeDesc; }
+    
+    public String getAdjustingOfficeDesc() { return adjustingOfficeDesc; }
+    public void setAdjustingOfficeDesc(String adjustingOfficeDesc) { this.adjustingOfficeDesc = adjustingOfficeDesc; }
+    
+    public String getOrg1() { return org1; }
+    public void setOrg1(String org1) { this.org1 = org1; }
+    
+    public String getOrg2() { return org2; }
+    public void setOrg2(String org2) { this.org2 = org2; }
+    
+    public String getOrg3() { return org3; }
+    public void setOrg3(String org3) { this.org3 = org3; }
+    
+    public String getOrg4() { return org4; }
+    public void setOrg4(String org4) { this.org4 = org4; }
+    
+    public LocalDateTime getClosedDate() { return closedDate; }
+    public void setClosedDate(LocalDateTime closedDate) { this.closedDate = closedDate; }
+    
+    public String getBrokerName() { return brokerName; }
+    public void setBrokerName(String brokerName) { this.brokerName = brokerName; }
+    
+    public String getSupervisor() { return supervisor; }
+    public void setSupervisor(String supervisor) { this.supervisor = supervisor; }
+    
+    public String getEmployeeNumber() { return employeeNumber; }
+    public void setEmployeeNumber(String employeeNumber) { this.employeeNumber = employeeNumber; }
+    
+    public String getJurisdiction() { return jurisdiction; }
+    public void setJurisdiction(String jurisdiction) { this.jurisdiction = jurisdiction; }
+    
+    public String getJurisdictionClaimNumber() { return jurisdictionClaimNumber; }
+    public void setJurisdictionClaimNumber(String jurisdictionClaimNumber) { this.jurisdictionClaimNumber = jurisdictionClaimNumber; }
+    
+    public String getBodyPart() { return bodyPart; }
+    public void setBodyPart(String bodyPart) { this.bodyPart = bodyPart; }
+}

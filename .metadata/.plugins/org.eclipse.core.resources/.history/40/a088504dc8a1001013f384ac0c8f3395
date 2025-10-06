@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims Management System</title>
+  <link rel="stylesheet" href="app.component.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Claims Management System</div>
+      <div class="user-info"></div>
+    </header>
+
+    <nav class="top-nav">
+      <ul>
+        <li><button><span class="icon">🔍</span> Search</button></li>
+        <li><button><span class="icon">📑</span> Batch Approval</button></li>
+        <li><button><span class="icon">📂</span> Document Search</button></li>
+        <li>
+          <button>
+            <span class="icon">✉️</span> New Mail
+            <span class="badge">48</span>
+          </button>
+        </li>
+        <li><button><span class="icon">🅿️</span> Parking Lot</button></li>
+        <li><button><span class="icon">⚙️</span> Rules Configuration</button></li>
+        <li><button><span class="icon">🔗</span> Link Documents</button></li>
+        <li><button><span class="icon">👤</span> DMS Admin</button></li>
+      </ul>
+    </nav>
+
+    <div class="search-container">
+      <h1><i class="fas fa-search"></i> Search</h1>
+
+      <!-- SEARCH FORM -->
+      <div class="search-grid">
+        <div class="form-group">
+          <label for="claimantName">Claimant Name</label>
+          <input type="text" id="claimantName" placeholder="FirstName">
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="LastName">
+        </div>
+
+        <div class="form-group">
+          <label for="claimnumber">Claim Number:</label>
+          <input type="text" id="claimnumber" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="employeeNumber">Employee Number:</label>
+          <input type="text" id="employeeNumber" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="affiliateClaim">Affiliate Claim Number:</label>
+          <input type="text" id="affiliateClaim" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="examiner">Examiner:</label>
+          <input type="text" id="examiner" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="employer">Employer:</label>
+          <input type="text" id="employer" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="program">Program:</label>
+          <input type="text" id="program" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="fromDate">From Incident Date:</label>
+          <input type="date" id="fromDate">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+
+        <div class="form-group">
+          <label for="toDate">To Incident Date:</label>
+          <input type="date" id="toDate">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+
+        <div class="form-group">
+          <label for="ssn">SSN:</label>
+          <input type="text" id="ssn" placeholder="XXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status:</label>
+          <select id="status">
+            <option>Open</option>
+            <option>No-Open</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="claimantType">Claimant Type:</label>
+          <select id="claimantType">
+            <option>Select</option>
+            <option>Individual</option>
+            <option>Organization</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="organizationPlus">Organization1:</label>
+          <select id="organizationPlus">
+            <option>Select</option>
+            <option>Option 1</option>
+            <option>Option 2</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="organizations">Organization2:</label>
+          <select id="organizations">
+            <option>Select</option>
+            <option>Org A</option>
+            <option>Org B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="jurisdiction">Jurisdiction Claim Number:</label>
+          <input type="text" id="jurisdiction" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="brokerName">Broker Name:</label>
+          <select id="brokerName">
+            <option>Select</option>
+            <option>Broker A</option>
+            <option>Broker B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Id:</label>
+          <input type="email" id="email" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="doi">DOI:</label>
+          <input type="date" id="doi">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label for="adjectiveOffice">Adjective Office:</label>
+        <select id="adjectiveOffice">
+          <option>Select</option>
+          <option>Office A</option>
+          <option>Office B</option>
+        </select>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- BUTTONS -->
+      <div class="button-group">
+        <button class="btn btn-search"><i class="fas fa-search"></i> Search</button>
+        <button class="btn btn-reset"><i class="fas fa-redo"></i> Reset</button>
+        <button class="btn btn-documented"><i class="fas fa-file-alt"></i> Download</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results-section">
+        <div class="results-header">
+          <h2>Search Results</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr id="tableHeadings">
+            <th>
+      			<input type="checkbox" id="selectAll">
+      			<label for="selectAll">SELECT</label>
+    		</th>
+              <th>CLAIM</th>
+              <th>CLAIM ID</th>
+              <th>ADJ OFFICE</th>
+              <th>CLAIMANT</th>
+              <th>SSN</th>
+              <th>STATUS</th>
+              <th>INCIDENT DATE</th>
+              <th>TYPE</th>
+              <th>BROKER NAME</th>
+              <th>INSURED</th>
+              <th>SUPERVISOR</th>
+              <th>ACCEPTED</th>
+              <th>DENIED</th>
+              <th>CLOSED</th>
+              <th>EMPLOYEE#</th>
+              <th>JURISDICTION</th>
+              <th>JURISDICTION CLAIM NUMBER</th>
+              <th>BODY PART</th>
+              <th>ORG1</th>
+              <th>ORG2</th>
+              <th>ADD DATE</th>
+              
+              <th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"></td>
+              <td></td><td></td><td></td><td></td>
+              <td></td><td></td><td></td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="action-section">
+          <div class="select-all">
+            <input type="checkbox" id="selectAll">
+            <label for="selectAll">Select All</label>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-select">Select</button>
+            <button class="btn btn-submit">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Claims Management System | Version 2.4.1</p>
+    </footer>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    // Select All functionality
+    document.getElementById('selectAll').addEventListener('change', function () {
+      const checkboxes = document.querySelectorAll('table input[type="checkbox"]');
+      checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+    });
+
+    // Reset functionality
+    document.querySelector('.btn-reset').addEventListener('click', function () {
+      const inputs = document.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        if (input.type === 'text' || input.type === 'date' || input.type === 'email' || input.type === 'tel') input.value = '';
+        if (input.tagName === 'SELECT') input.selectedIndex = 0;
+        if (input.type === 'checkbox') input.checked = false;
+      });
+      changeHeadings('default'); // reset table headings
+    });
+
+    // Headings switcher
+    function changeHeadings(set) {
+      const headings = {
+        default: ["CLAIM", "CLAIM ID", "ADJ OFFICE" , "CLAIMANT", "SSN", "STATUS", "INCIDENT DATE", "TYPE", "BROKER NAME", "INSURED"],
+        download: ["", "SUPERVISOR", "ACCEPTED", "DENIED", "CLOSED", "EMPLOYEE #", "JURISDICTION", "JURISDICTION CLAIM NUMBER", "BODY PART", "ORG1", "ORG2" , "ADD DATE"]
+      };
+
+      const tableHead = document.getElementById("tableHeadings");
+      tableHead.innerHTML = "";
+      headings[set].forEach(h => {
+        const th = document.createElement("th");
+        th.textContent = h;
+        tableHead.appendChild(th);
+      });
+    }
+
+    // Download button changes headings
+    document.querySelector('.btn-documented').addEventListener('click', function () {
+      changeHeadings('download');
+    });
+
+    // Search button alert (placeholder)
+    document.querySelector('.btn-search').addEventListener('click', function () {
+      alert('Searching for claims...');
+    });
+  </script>
+</body>
+</html>

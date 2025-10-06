@@ -1,0 +1,35 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { ClaimService } from '../../services/claim.service';
+import { Claim } from '../../models/claim';
+
+@Component({
+  selector: 'app-claims-search',
+  standalone: true,
+  imports: [CommonModule, HttpClientModule],
+  templateUrl: './claims-search.component.html',
+  styleUrls: ['./claims-search.component.scss']
+})
+export class ClaimsSearchComponent implements OnInit {
+  claims: Claim[] = [];
+  
+  constructor(private claimsService: ClaimService) {}
+  
+  ngOnInit(): void {
+    this.loadClaims();
+  }
+
+  loadClaims(): void {
+    this.claimsService.getClaims().subscribe({
+      next: (data) => {
+        this.claims = data;
+        console.log('Claims loaded successfully:', data);
+      },
+      error: (error) => {
+        console.error('Error loading claims:', error);
+        // Handle error appropriately
+      }
+    });
+  }
+}

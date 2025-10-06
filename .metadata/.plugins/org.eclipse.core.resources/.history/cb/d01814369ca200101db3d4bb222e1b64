@@ -1,0 +1,278 @@
+<div class="container">
+  <header>
+    <div class="logo">Claims Management System</div>
+    <div class="user-info"></div>
+  </header>
+
+  <nav class="top-nav">
+    <ul>
+      <li><button><span class="icon">🔍</span> Search</button></li>
+      <li><button><span class="icon">📑</span> Batch Approval</button></li>
+      <li><button><span class="icon">📂</span> Document Search</button></li>
+      <li>
+        <button>
+          <span class="icon">✉️</span> New Mail
+          <span class="badge">48</span>
+        </button>
+      </li>
+      <li><button><span class="icon">🅿️</span> Parking Lot</button></li>
+      <li><button><span class="icon">⚙️</span> Rules Configuration</button></li>
+      <li><button><span class="icon">🔗</span> Link Documents</button></li>
+      <li><button><span class="icon">👤</span> DMS Admin</button></li>
+    </ul>
+  </nav>
+
+  <div class="search-container">
+    <h1><i class="fas fa-search"></i> Search</h1>
+
+    <!-- SEARCH FORM -->
+    <div class="search-grid">
+      <!-- Your search form fields (same as before) -->
+      <div class="form-group">
+        <label for="claimantName">Claimant Name</label>
+        <input type="text" id="claimantName" placeholder="FirstName">
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" placeholder="LastName">
+      </div>
+
+      <!-- Include ALL your search form fields here -->
+      <!-- ... rest of your form fields ... -->
+    </div>
+    
+    <div class="form-group">
+          <label for="claimnumber">Claim Number:</label>
+          <input type="text" id="claimnumber" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="employeeNumber">Employee Number:</label>
+          <input type="text" id="employeeNumber" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="affiliateClaim">Affiliate Claim Number:</label>
+          <input type="text" id="affiliateClaim" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="examiner">Examiner:</label>
+          <input type="text" id="examiner" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="employer">Employer:</label>
+          <input type="text" id="employer" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="program">Program:</label>
+          <input type="text" id="program" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="fromDate">From Incident Date:</label>
+          <input type="date" id="fromDate">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+
+        <div class="form-group">
+          <label for="toDate">To Incident Date:</label>
+          <input type="date" id="toDate">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+
+        <div class="form-group">
+          <label for="ssn">SSN:</label>
+          <input type="text" id="ssn" placeholder="XXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status:</label>
+          <select id="status">
+            <option>Open</option>
+            <option>No-Open</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="claimantType">Claimant Type:</label>
+          <select id="claimantType">
+            <option>Select</option>
+            <option>Individual</option>
+            <option>Organization</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="organizationPlus">Organization1:</label>
+          <select id="organizationPlus">
+            <option>Select</option>
+            <option>Option 1</option>
+            <option>Option 2</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="organizations">Organization2:</label>
+          <select id="organizations">
+            <option>Select</option>
+            <option>Org A</option>
+            <option>Org B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="jurisdiction">Jurisdiction Claim Number:</label>
+          <input type="text" id="jurisdiction" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="brokerName">Broker Name:</label>
+          <select id="brokerName">
+            <option>Select</option>
+            <option>Broker A</option>
+            <option>Broker B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Id:</label>
+          <input type="email" id="email" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" placeholder="Search">
+        </div>
+
+        <div class="form-group">
+          <label for="doi">DOI:</label>
+          <input type="date" id="doi">
+          <div class="date-hint">Format: MM/DD/YYYY</div>
+        </div>
+      
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+      <label for="adjectiveOffice">Adjective Office:</label>
+      <select id="adjectiveOffice">
+        <option>Select</option>
+        <option>Office A</option>
+        <option>Office B</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BUTTONS -->
+    <div class="button-group">
+      <button class="btn btn-search" (click)="loadClaims()">
+        <i class="fas fa-search"></i> Search
+      </button>
+      <button class="btn btn-reset" (click)="resetFilters()">
+        <i class="fas fa-redo"></i> Reset
+      </button>
+      <button class="btn btn-documented">
+        <i class="fas fa-file-alt"></i> Download
+      </button>
+    </div>
+
+    <!-- RESULTS TABLE -->
+    <div class="results-section">
+      <div class="results-header">
+        <h2>Search Results</h2>
+      </div>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <input type="checkbox" id="selectAll" (change)="toggleSelectAll($event)">
+                <label for="selectAll">SELECT</label>
+              </th>
+              <th>CLAIM</th>
+              <th>CLAIM ID</th>
+              <th>ADJ OFFICE</th>
+              <th>CLAIMANT</th>
+              <th>SSN</th>
+              <th>STATUS</th>
+              <th>INCIDENT DATE</th>
+              <th>TYPE</th>
+              <th>BROKER NAME</th>
+              <th>INSURED</th>
+              <th>SUPERVISOR</th>
+              <th>EMPLOYEE#</th>
+              <th>JURISDICTION</th>
+              <th>JURISDICTION CLAIM NUMBER</th>
+              <th>BODY PART</th>
+              <th>ORG1</th>
+              <th>ORG2</th>
+              <th>ADD DATE</th>
+              <th>EXAMINER</th>
+              <th>STATE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let claim of claims">
+              <td>
+                <input type="checkbox" [id]="'claim-' + claim.claimId" 
+                       [checked]="isSelected(claim.claimId)"
+                       (change)="toggleClaimSelection(claim.claimId, $event)">
+              </td>
+              <td>{{ claim.claimId }}</td>
+              <td>{{ claim.claimNumber }}</td>
+              <td>{{ claim.adjustingOfficeCode }}</td>
+              <td>{{ claim.claimantName }}</td>
+              <td>{{ claim.ssn }}</td>
+              <td>{{ claim.status }}</td>
+              <td>{{ claim.incidentDate | date:'shortDate' }}</td>
+              
+              <td>{{ claim.brokerName }}</td>
+              <td>{{ claim.insured }}</td>
+              <td>{{ claim.supervisor }}</td>
+              <td>{{ claim.employeeNumber }}</td>
+              <td>{{ claim.jurisdiction }}</td>
+              <td>{{ claim.jurisdictionClaimNumber }}</td>
+              <td>{{ claim.bodyPart }}</td>
+              <td>{{ claim.org1 }}</td>
+              <td>{{ claim.org2 }}</td>
+              <td>{{ claim.addDate | date:'shortDate' }}</td>
+              <td>{{claim.examiner}}</td>
+              
+            </tr>
+            
+            <!-- Show message if no data -->
+            <tr *ngIf="claims.length === 0">
+              <td colspan="19" style="text-align: center; padding: 20px;">
+                No claims found. Click "Search" to load data from backend.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-section">
+        <div class="select-all">
+          <input type="checkbox" id="selectAllActions" 
+                 [checked]="areAllClaimsSelected()"
+                 (change)="toggleSelectAll($event)">
+          <label for="selectAllActions">Select All</label>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-select">Select</button>
+          <button class="btn btn-submit">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Claims Management System | Version 2.4.1</p>
+  </footer>
+</div><p>claims-search works!</p>
